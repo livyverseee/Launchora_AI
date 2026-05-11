@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission Control — Launchora AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;800&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        :root {
+            --bg: #030305;
+            --surface: #0a0a0f;
+            --accent: #ff007f;
+            --secondary: #00f2ff;
+            --text: #ffffff;
+            --muted: #8a8a9a;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.02);
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'Space Grotesk', monospace;
+            --success: #00ffaa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: none; }
+        *::-webkit-scrollbar { display: none; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND --- */
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 0% 0%, rgba(255, 0, 127, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(0, 242, 255, 0.05) 0%, transparent 40%);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+            pointer-events: none;
+            mask-image: radial-gradient(circle at 50% 50%, black, transparent 80%);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            padding: 30px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0; z-index: 100;
+        }
+
+        .logo { 
+            font-weight: 800; font-size: 20px; letter-spacing: -1px; 
+            text-decoration: none; color: white; display: flex; align-items: center; gap: 8px;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-actions { display: flex; gap: 20px; align-items: center; }
+        .nav-btn {
+            text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-btn:hover { color: white; }
+
+        /* --- CONTENT --- */
+        .container {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 80px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: ''; position: absolute; top: 0; right: 0; width: 60px; height: 60px;
+            background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.02) 50%);
+        }
+
+        .stat-card .label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+        .stat-card .value { font-size: 32px; font-weight: 800; margin-top: 10px; font-family: var(--font-mono); }
+
+        /* --- SIMULATION GRID --- */
+        .section-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 { font-size: 32px; font-weight: 800; letter-spacing: -1px; }
+
+        .sim-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .sim-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 35px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .sim-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 0, 127, 0.05);
+        }
+
+        .sim-card .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; }
+        .sim-card .title { font-size: 24px; font-weight: 800; margin-top: 5px; }
+        .sim-card .date { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .sim-badge {
+            padding: 6px 12px; border-radius: 6px; font-size: 10px; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px; background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+        }
+
+        .sim-metrics {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+            margin: 25px 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        }
+
+        .metric-item .m-label { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+        .metric-item .m-value { font-size: 18px; font-weight: 700; margin-top: 4px; font-family: var(--font-mono); }
+
+        .delete-btn {
+            position: absolute; bottom: 35px; right: 35px;
+            width: 40px; height: 40px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 77, 77, 0.1); border: 1px solid rgba(255, 77, 77, 0.2);
+            color: #ff4d4d; opacity: 0; transition: 0.3s;
+        }
+
+        .sim-card:hover .delete-btn { opacity: 1; }
+        .delete-btn:hover { background: #ff4d4d; color: white; }
+
+        .empty-state {
+            text-align: center; padding: 100px; border: 2px dashed var(--border); border-radius: 30px;
+            color: var(--muted);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="grid-overlay"></div>
+
+<nav>
+    <a href="/" class="logo">LAUNCHORA <span>AI</span></a>
+    <div class="nav-actions">
+        <span style="font-size: 12px; color: var(--muted);">SYSTEM STATUS: <span style="color: var(--success);">OPTIMIZED</span></span>
+        <a href="/" class="nav-btn">NEW SIMULATION</a>
+        <a href="/logout" class="nav-btn" style="color: #ff4d4d;">DISCONNECT</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="hero-stats">
+        <div class="stat-card reveal">
+            <div class="label">ACTIVE TWINS</div>
+            <div class="value">{{ simulations|length }}</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="label">AVG SUCCESS SCORE</div>
+            {% set total_score = 0 %}
+            {% for s in simulations %}{% set total_score = total_score + s.score %}{% endfor %}
+            <div class="value" style="color: var(--secondary);">{{ (total_score / simulations|length)|round|int if simulations|length > 0 else 0 }}%</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="label">PEAK PROJECTED VAL</div>
+            <div class="value" style="color: var(--accent);">₹{{ simulations[0].results_json.venture_initialization.base_valuation if simulations|length > 0 else "0" }}</div>
+        </div>
+        <div class="stat-card reveal">
+            <div class="label">VENTURE UPTIME</div>
+            <div class="value">99.9%</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <h2>MISSION <span style="color: var(--accent);">LOGS</span></h2>
+            <p style="color: var(--muted); font-size: 14px; margin-top: 5px;">Secure history of all venture simulations and digital twins.</p>
+        </div>
+    </div>
+
+    {% if simulations %}
+    <div class="sim-grid">
+        {% for sim in simulations %}
+        {% set res = sim.results_json %}
+        <a href="{{ url_for('view_simulation', sim_id=sim.id) }}" class="sim-card reveal">
+            <div class="header">
+                <div>
+                    <div class="date">{{ sim.created_at.strftime('%d %b %Y') }}</div>
+                    <h3 class="title">{{ sim.startup_name }}</h3>
+                </div>
+                <div class="sim-badge" style="color: {% if sim.score >= 75 %}var(--success){% elif sim.score >= 55 %}var(--warning){% else %}#ff4d4d{% endif %}; border-color: currentColor;">
+                    {{ sim.score }}% FIT
+                </div>
+            </div>
+            
+            <p style="font-size: 14px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ sim.description }}
+            </p>
+
+            <div class="sim-metrics">
+                <div class="metric-item">
+                    <div class="m-label">VC READINESS</div>
+                    <div class="m-value">{{ res.investor_verdict.vc_readiness_score }}%</div>
+                </div>
+                <div class="metric-item">
+                    <div class="m-label">STABILITY</div>
+                    <div class="m-value">{{ res.venture_initialization.twin_stability }}</div>
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 11px; color: var(--accent); font-weight: 800; letter-spacing: 1px;">VIEW INTELLIGENCE ↗</span>
+                <form action="{{ url_for('delete_simulation', sim_id=sim.id) }}" onsubmit="return confirm('Archive this simulation?');" style="margin:0;">
+                   <button type="submit" class="delete-btn" title="Archive Simulation">
+                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                   </button>
+                </form>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h3 style="color: white; margin-bottom: 10px;">NO TWINS DETECTED</h3>
+        <p>Initialize your first venture simulation to see intelligence logs.</p>
+        <a href="/" class="nav-btn" style="display: inline-block; margin-top: 30px; color: var(--accent);">START INITIALIZATION</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    gsap.from(".reveal", {
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        stagger: 0.1,
+        ease: "expo.out"
+    });
+</script>
+
+</body>
+</html>

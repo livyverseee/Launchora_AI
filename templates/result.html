@@ -1,303 +1,657 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProductTwin — Results</title>
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0a0f1e;--surface:#111827;--surface2:#1a2235;--border:#1f2937;--accent:#6366f1;--accent2:#06b6d4;--green:#10b981;--red:#ef4444;--yellow:#f59e0b;--text:#f1f5f9;--muted:#6b7280;}
-*{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;min-height:100vh;}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(99,102,241,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.02) 1px,transparent 1px);background-size:50px 50px;z-index:0;}
-.orb{position:fixed;border-radius:50%;filter:blur(130px);opacity:0.07;z-index:0;pointer-events:none;}
-.orb1{width:600px;height:600px;background:var(--accent);top:-100px;right:-200px;}
-.orb2{width:400px;height:400px;background:var(--green);bottom:0;left:-100px;}
-nav{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:20px 48px;border-bottom:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(10px);}
-.nav-brand{display:flex;align-items:center;gap:10px;font-family:'Clash Display',sans-serif;font-size:1.2rem;font-weight:700;}
-.nav-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;}
-.nav-right{display:flex;align-items:center;gap:12px;}
-.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;font-size:13px;transition:all 0.2s;}
-.back-btn:hover{border-color:var(--accent);color:var(--accent);}
-.container{position:relative;z-index:1;max-width:1020px;margin:0 auto;padding:44px 24px 80px;}
-/* REVEAL ANIMATION */
-.reveal{opacity:0;transform:translateY(20px);animation:revealUp 0.5s ease forwards;}
-@keyframes revealUp{to{opacity:1;transform:translateY(0);}}
-.reveal:nth-child(1){animation-delay:0.1s;}
-.reveal:nth-child(2){animation-delay:0.2s;}
-.reveal:nth-child(3){animation-delay:0.3s;}
-.reveal:nth-child(4){animation-delay:0.4s;}
-.reveal:nth-child(5){animation-delay:0.5s;}
-.reveal:nth-child(6){animation-delay:0.6s;}
-/* TOP BAR */
-.top-bar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;gap:16px;flex-wrap:wrap;}
-.product-info{}
-.label-mono{font-size:10px;letter-spacing:3px;color:var(--accent2);text-transform:uppercase;margin-bottom:6px;}
-.product-name{font-family:'Clash Display',sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:-1px;line-height:1;}
-.scenario-tag{display:inline-block;margin-top:8px;font-size:11px;padding:4px 12px;border:1px solid var(--border);border-radius:100px;color:var(--muted);}
-/* SCORE CARD */
-.score-grid{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 40px;margin-bottom:20px;position:relative;overflow:hidden;}
-.score-grid::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--green));}
-.score-circle{position:relative;width:130px;height:130px;flex-shrink:0;}
-.score-svg{transform:rotate(-90deg);width:130px;height:130px;}
-.score-track{fill:none;stroke:var(--border);stroke-width:8;}
-.score-fill{fill:none;stroke-width:8;stroke-linecap:round;}
-.score-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-.score-num{font-family:'Clash Display',sans-serif;font-size:2rem;font-weight:700;line-height:1;}
-.score-lbl{font-size:10px;color:var(--muted);letter-spacing:1px;}
-.score-details h2{font-family:'Clash Display',sans-serif;font-size:1.5rem;font-weight:600;letter-spacing:-0.5px;margin-bottom:12px;}
-.badge-row{display:flex;gap:8px;flex-wrap:wrap;}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:100px;font-size:11px;font-weight:700;}
-.badge-green{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.25);}
-.badge-yellow{background:rgba(245,158,11,0.1);color:var(--yellow);border:1px solid rgba(245,158,11,0.25);}
-.badge-red{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.25);}
-/* METRICS */
-.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px;}
-.metric{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 20px;}
-.metric-icon{font-size:20px;margin-bottom:10px;}
-.metric-val{font-family:'Clash Display',sans-serif;font-size:1.7rem;font-weight:700;letter-spacing:-1px;line-height:1;margin-bottom:4px;}
-.metric-lbl{font-size:12px;color:var(--muted);}
-/* DT SECTION */
-.dt-section{background:var(--surface);border:1px solid rgba(99,102,241,0.2);border-radius:20px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden;}
-.dt-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
-.section-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
-.section-badge{font-size:10px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;}
-.section-tag{font-size:11px;padding:3px 10px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);border-radius:100px;color:#a5b4fc;}
-.chart-img{width:100%;border-radius:12px;display:block;}
-/* TABLE */
-table{width:100%;border-collapse:collapse;margin-top:20px;}
-th{font-size:10px;letter-spacing:2px;color:var(--muted);text-align:left;padding:0 16px 12px;text-transform:uppercase;}
-td{padding:12px 16px;font-size:14px;border-top:1px solid var(--border);}
-tr:hover td{background:var(--surface2);}
-.pos{color:var(--green);font-weight:700;}
-.neg{color:var(--red);font-weight:700;}
-/* AI SECTION */
-.ai-section{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;margin-bottom:20px;position:relative;overflow:hidden;}
-.ai-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#8b5cf6,var(--accent),var(--accent2));}
-.ai-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;}
-.ai-avatar{width:44px;height:44px;background:linear-gradient(135deg,rgba(99,102,241,0.2),rgba(6,182,212,0.2));border:1px solid rgba(99,102,241,0.3);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;}
-.ai-header-txt h3{font-family:'Clash Display',sans-serif;font-size:1.1rem;font-weight:600;}
-.ai-header-txt p{font-size:11px;color:var(--muted);}
-/* AI Thinking reveal */
-.ai-thinking{background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.15);border-radius:12px;padding:20px 24px;margin-bottom:24px;overflow:hidden;}
-.ai-thinking-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:11px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;}
-.typing-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:typingAnim 1.2s ease-in-out infinite;}
-.typing-dot:nth-child(2){animation-delay:0.2s;}
-.typing-dot:nth-child(3){animation-delay:0.4s;}
-@keyframes typingAnim{0%,80%,100%{transform:scale(0.8);opacity:0.5;}40%{transform:scale(1.1);opacity:1;}}
-.ai-summary{font-size:15px;line-height:1.7;color:#cbd5e1;}
-.ai-insight{background:linear-gradient(135deg,rgba(6,182,212,0.06),rgba(99,102,241,0.06));border:1px solid rgba(6,182,212,0.15);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;gap:12px;align-items:flex-start;}
-.insight-icon{font-size:20px;flex-shrink:0;}
-.insight-txt{font-size:13px;line-height:1.6;color:#94a3b8;}
-.insight-txt strong{color:var(--accent2);font-size:11px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:4px;}
-.strategy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
-.strategy-block{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:20px;}
-.block-title{font-size:10px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
-.block-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
-.block-list li{font-size:13px;line-height:1.5;color:#cbd5e1;padding-left:16px;position:relative;}
-.block-list li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px;}
-.dt-interp{background:rgba(16,185,129,0.05);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:16px 20px;margin-top:16px;}
-.dt-interp-title{font-size:10px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:8px;}
-.dt-interp p{font-size:13px;color:#94a3b8;line-height:1.6;}
-.advice-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
-.advice-block{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:18px;}
-.advice-block p{font-size:13px;line-height:1.6;color:#94a3b8;}
-@media(max-width:700px){.metrics-grid{grid-template-columns:repeat(2,1fr);}.strategy-grid{grid-template-columns:1fr;}.advice-grid{grid-template-columns:1fr;}.score-grid{grid-template-columns:1fr;}.ai-thinking{display:none;}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Launchora AI — Venture Intelligence OS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;800&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --risk-color: {% if risk_color == 'green' %}var(--success){% elif risk_color == 'yellow' %}var(--warning){% else %}var(--error){% endif %};
+            --rec-color: {% if strategy.investor_verdict.launch_recommendation == 'Launch' %}var(--success){% else %}var(--warning){% endif %};
+            --bg: #030305;
+            --accent: #ff007f;
+            --accent-glow: rgba(255, 0, 127, 0.4);
+            --secondary: #00f2ff;
+            --secondary-glow: rgba(0, 242, 255, 0.3);
+            --text: #ffffff;
+            --muted: #8a8a9a;
+            --glass: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'Space Grotesk', monospace;
+            --success: #00ffaa;
+            --warning: #ffcc00;
+            --error: #ff4d4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: none; }
+        *::-webkit-scrollbar { display: none; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        .bg-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #0d001a 0%, #030305 100%);
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            width: 150vw; height: 150vh;
+            background: radial-gradient(circle at 20% 30%, #1a0033 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #001a33 0%, transparent 40%);
+            filter: blur(120px);
+            opacity: 0.5;
+            animation: meshMove 25s infinite alternate;
+        }
+
+        @keyframes meshMove {
+            0% { transform: translate(-10%, -10%) rotate(0deg); }
+            100% { transform: translate(10%, 10%) rotate(15deg); }
+        }
+
+        .scan-lines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(255, 255, 255, 0.01) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        #loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-text {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--secondary);
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .snap-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        section {
+            min-height: 100vh;
+            width: 100%;
+            scroll-snap-align: start;
+            position: relative;
+            padding: 100px 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            z-index: 10;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.3;
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .glitch-header {
+            font-size: 64px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 20px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            padding: 20px;
+            border-left: 2px solid var(--secondary);
+            background: rgba(0, 242, 255, 0.02);
+        }
+
+        .stat-label { font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+        .stat-value { font-size: 24px; font-weight: 700; margin-top: 5px; font-family: var(--font-mono); }
+
+        .radar-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .scenario-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .scenario-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .scenario-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); }
+
+        .timeline-container {
+            border-left: 2px solid var(--glass-border);
+            padding-left: 30px;
+            margin-left: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 5px;
+            width: 16px; height: 16px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .dna-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dna-box {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .dna-val { font-size: 24px; font-weight: 800; color: var(--secondary); font-family: var(--font-mono); }
+        .dna-lab { font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+
+    </style>
 </head>
 <body>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
 
-<nav>
-  <div class="nav-brand"><div class="nav-icon">🚀</div>ProductTwin</div>
-  <div class="nav-right">
-    <a href="{{ url_for('home') }}" class="back-btn">← New Analysis</a>
-  </div>
-</nav>
-
-<div class="container">
-
-  <!-- Top bar -->
-  <div class="top-bar reveal">
-    <div class="product-info">
-      <div class="label-mono">// Analysis Report</div>
-      <div class="product-name">{{ product }}</div>
-      <span class="scenario-tag">Scenario: {{ scenario }}</span>
+<div id="loading-overlay">
+    <div style="width: 200px; height: 2px; background: #111; position: relative; overflow: hidden;">
+        <div id="loader-bar" style="position: absolute; top: 0; left: 0; height: 100%; width: 0%; background: var(--accent); box-shadow: 0 0 10px var(--accent);"></div>
     </div>
-  </div>
-
-  <!-- Score -->
-  <div class="score-grid reveal">
-    <div class="score-circle">
-      <svg class="score-svg" viewBox="0 0 130 130">
-        <circle class="score-track" cx="65" cy="65" r="52"/>
-        <circle class="score-fill" cx="65" cy="65" r="52"
-          stroke="{% if risk_color=='green' %}#10b981{% elif risk_color=='yellow' %}#f59e0b{% else %}#ef4444{% endif %}"
-          stroke-dasharray="{{ (score/100*326.73)|round(1) }} 326.73"/>
-      </svg>
-      <div class="score-text">
-        <span class="score-num" style="color:{% if risk_color=='green' %}#10b981{% elif risk_color=='yellow' %}#f59e0b{% else %}#ef4444{% endif %}">{{ score }}</span>
-        <span class="score-lbl">/ 100</span>
-      </div>
-    </div>
-    <div class="score-details">
-      <h2>{% if risk_color=='green' %}Strong launch candidate 🎯{% elif risk_color=='yellow' %}Moderate opportunity ⚡{% else %}High-risk launch ⚠️{% endif %}</h2>
-      <div class="badge-row">
-        <span class="badge badge-{{ risk_color }}">{{ risk }}</span>
-        <span class="badge badge-{{ risk_color }}">Market Fit: {{ market_fit }}</span>
-        <span class="badge badge-{{ risk_color }}">{{ profitable_months }}/12 Profitable Months</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Metrics -->
-  <div class="metrics-grid reveal">
-    <div class="metric">
-      <div class="metric-icon">💰</div>
-      <div class="metric-val" style="color:{% if final_profit[0]=='-' %}var(--red){% else %}var(--green){% endif %}">₹{{ final_profit }}</div>
-      <div class="metric-lbl">Month 12 Profit</div>
-    </div>
-    <div class="metric">
-      <div class="metric-icon">📈</div>
-      <div class="metric-val" style="color:var(--accent)">₹{{ peak_profit }}</div>
-      <div class="metric-lbl">Peak Monthly Profit</div>
-    </div>
-    <div class="metric">
-      <div class="metric-icon">💵</div>
-      <div class="metric-val">₹{{ total_revenue }}</div>
-      <div class="metric-lbl">12-Month Revenue</div>
-    </div>
-    <div class="metric">
-      <div class="metric-icon">✅</div>
-      <div class="metric-val" style="color:{% if profitable_months>=9 %}var(--green){% elif profitable_months>=6 %}var(--yellow){% else %}var(--red){% endif %}">{{ profitable_months }}/12</div>
-      <div class="metric-lbl">Profitable Months</div>
-    </div>
-  </div>
-
-  <!-- Digital Twin Chart Section -->
-  <div class="dt-section reveal">
-    <div class="section-header">
-      <div class="section-badge">🔬 Digital Twin Simulation</div>
-      <span class="section-tag">12-Month Forecast</span>
-      <span class="section-tag">S-Curve Growth Model</span>
-      <span class="section-tag">{{ scenario }} Scenario</span>
-    </div>
-    <img src="data:image/png;base64,{{ chart_b64 }}" alt="Profit Chart" class="chart-img">
-
-    <table>
-      <thead><tr><th>Month</th><th>Units Sold</th><th>Revenue</th><th>Profit</th></tr></thead>
-      <tbody>
-        {% for row in simulation %}
-        <tr>
-          <td style="font-family:monospace;color:var(--muted);">M{{ row.month }}</td>
-          <td>{{ row.units_sold }}</td>
-          <td>₹{{ "{:,.0f}".format(row.revenue) }}</td>
-          <td class="{{ 'pos' if row.profit > 0 else 'neg' }}">₹{{ "{:,.0f}".format(row.profit) }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-
-  <!-- AI Strategy Section -->
-  <div class="ai-section reveal">
-    <div class="ai-header">
-      <div class="ai-avatar">🤖</div>
-      <div class="ai-header-txt">
-        <h3>Groq AI Launch Strategy</h3>
-        <p>Powered by Llama 3.3 70B · Indian market context · Simulation-aware</p>
-      </div>
-    </div>
-
-    {% if strategy.summary %}
-
-    <!-- AI Thinking Process -->
-    <div class="ai-thinking">
-      <div class="ai-thinking-header">
-        <div class="typing-dot"></div>
-        <div class="typing-dot"></div>
-        <div class="typing-dot"></div>
-        AI Analysis Process
-      </div>
-      <div class="ai-summary" id="aiSummaryText"></div>
-    </div>
-
-    <!-- Surprising Insight -->
-    {% if strategy.ai_insight %}
-    <div class="ai-insight">
-      <div class="insight-icon">💡</div>
-      <div class="insight-txt">
-        <strong>AI Insight</strong>
-        {{ strategy.ai_insight }}
-      </div>
-    </div>
-    {% endif %}
-
-    <div class="strategy-grid">
-      <div class="strategy-block">
-        <div class="block-title">⚡ Quick Wins This Week</div>
-        <ul class="block-list">{% for i in strategy.quick_wins %}<li>{{ i }}</li>{% endfor %}</ul>
-      </div>
-      <div class="strategy-block">
-        <div class="block-title">⚠️ Top Risks to Manage</div>
-        <ul class="block-list">{% for i in strategy.top_risks %}<li>{{ i }}</li>{% endfor %}</ul>
-      </div>
-    </div>
-
-    <div class="strategy-grid">
-      <div class="strategy-block">
-        <div class="block-title">📅 90-Day Action Plan</div>
-        <ul class="block-list">{% for i in strategy['90_day_plan'] %}<li>{{ i }}</li>{% endfor %}</ul>
-      </div>
-      <div class="strategy-block">
-        <div class="block-title">🏰 Competitive Moat</div>
-        <p style="font-size:13px;line-height:1.6;color:#94a3b8;">{{ strategy.competitive_moat }}</p>
-      </div>
-    </div>
-
-    <div class="advice-grid">
-      <div class="advice-block">
-        <div class="block-title" style="color:var(--accent2);">💲 Pricing Strategy</div>
-        <p>{{ strategy.pricing_advice }}</p>
-      </div>
-      <div class="advice-block">
-        <div class="block-title" style="color:var(--accent2);">📣 Marketing Channels</div>
-        <p>{{ strategy.marketing_advice }}</p>
-      </div>
-      <div class="advice-block">
-        <div class="block-title" style="color:var(--accent2);">🎯 Go-to-Market</div>
-        <p>{{ strategy.competitive_moat }}</p>
-      </div>
-    </div>
-
-    <!-- Digital Twin Interpretation by AI -->
-    <div class="dt-interp">
-      <div class="dt-interp-title">🔬 AI Interpretation of Your Digital Twin Results</div>
-      <p>{{ strategy.digital_twin_interpretation }}</p>
-    </div>
-
-    {% else %}
-    <div style="padding:20px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:12px;font-size:14px;color:#fca5a5;">{{ strategy.summary }}</div>
-    {% endif %}
-  </div>
-
+    <div class="loader-text" id="loader-msg">SYNCHRONIZING DIGITAL TWIN...</div>
 </div>
 
+<div class="bg-layer">
+    <div class="mesh-gradient"></div>
+    <div class="scan-lines"></div>
+</div>
+
+<div class="snap-container">
+    <!-- SECTION 1: VENTURE INITIALIZATION -->
+    <section id="s1-init">
+        <div class="content-wrapper">
+            <div class="badge">SECURE DOSSIER // {{ strategy.venture_initialization.startup_name }}</div>
+            <h1 class="glitch-header reveal">VENTURE <span style="color: var(--accent);">INITIALIZATION</span></h1>
+            <p class="reveal" style="font-size: 20px; color: var(--muted); max-width: 700px; line-height: 1.6;">
+                {{ strategy.venture_initialization.market_fit }}
+            </p>
+            <div class="stat-grid reveal">
+                <div class="stat-item">
+                    <div class="stat-label">INDUSTRY SECTOR</div>
+                    <div class="stat-value" style="color: var(--secondary);">{{ strategy.venture_initialization.industry }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">TWIN STABILITY</div>
+                    <div class="stat-value" style="color: var(--success);">{{ strategy.venture_initialization.twin_stability }}</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">BASE VALUATION</div>
+                    <div class="stat-value">{{ strategy.venture_initialization.base_valuation }}</div>
+                </div>
+            </div>
+            <div class="dna-grid reveal">
+                <div class="dna-box">
+                    <div class="dna-val">{{ strategy.startup_dna.innovation_score }}%</div>
+                    <div class="dna-lab">Innovation</div>
+                </div>
+                <div class="dna-box">
+                    <div class="dna-val">{{ strategy.startup_dna.scalability_score }}%</div>
+                    <div class="dna-lab">Scalability</div>
+                </div>
+                <div class="dna-box">
+                    <div class="dna-val">{{ strategy.startup_dna.virality_score }}%</div>
+                    <div class="dna-lab">Virality</div>
+                </div>
+                <div class="dna-box">
+                    <div class="dna-val">{{ strategy.startup_dna.investor_attractiveness }}%</div>
+                    <div class="dna-lab">VC Heat</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: INVESTOR SCORECARD -->
+    <section id="s2-matrix">
+        <div class="content-wrapper">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+                <div class="reveal">
+                    <div class="badge">STRATEGIC MOAT</div>
+                    <h2 class="glitch-header" style="font-size: 48px;">UNIQUE <span style="color: var(--secondary);">ADVANTAGE</span></h2>
+                    <p style="color: var(--muted); margin-bottom: 30px; font-size: 18px;">{{ strategy.strategic_moat.moat_summary }}</p>
+                    <div class="stat-item" style="margin-bottom: 20px; border-color: var(--accent);">
+                        <div class="stat-label">MOAT SCORE</div>
+                        <div class="stat-value">{{ strategy.strategic_moat.moat_score }}/100</div>
+                    </div>
+                    <div class="stat-item" style="border-color: var(--success);">
+                        <div class="stat-label">DEFENSIBILITY</div>
+                        <div class="stat-value" style="font-size: 18px;">{{ strategy.strategic_moat.defensibility }}</div>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <div class="badge">INVESTOR READINESS</div>
+                    <div class="radar-container">
+                        <canvas id="investorRadar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: FUTURE PROJECTIONS -->
+    <section id="s3-simulation">
+        <div class="content-wrapper">
+            <div class="glass-card reveal">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+                    <div>
+                        <div class="badge">DIGITAL TWIN PROJECTIONS</div>
+                        <h2 class="glitch-header" style="font-size: 40px;">SCENARIO <span style="color: var(--accent);">SIMULATION</span></h2>
+                    </div>
+                    <div class="scenario-toggle">
+                        <button class="scenario-btn active" data-scenario="balanced">BALANCED</button>
+                        <button class="scenario-btn" data-scenario="conservative">CONSERVATIVE</button>
+                        <button class="scenario-btn" data-scenario="viral">VIRAL</button>
+                        <button class="scenario-btn" data-scenario="crash">CRASH</button>
+                    </div>
+                </div>
+                <div style="height: 400px; width: 100%;">
+                    <canvas id="scenarioChart"></canvas>
+                </div>
+                <p id="scenario-summary" style="margin-top: 20px; color: var(--muted); font-size: 14px; font-family: var(--font-mono);">{{ strategy.future_projection_modes.balanced }}</p>
+                <div class="stat-grid" style="margin-top: 30px;">
+                    <div class="stat-item">
+                        <div class="stat-label">PEAK MONTHLY PROFIT</div>
+                        <div class="stat-value" id="stat-peak">{{ strategy.financial_projection.peak_monthly_profit }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">CAC ESTIMATE</div>
+                        <div class="stat-value" id="stat-cac">{{ strategy.financial_projection.customer_acquisition_cost }}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">EXPECTED LTV</div>
+                        <div class="stat-value" id="stat-ltv">{{ strategy.financial_projection.expected_ltv }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: MARKET INTELLIGENCE -->
+    <section id="s4-market">
+        <div class="content-wrapper">
+            <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px;">
+                <div class="glass-card reveal">
+                    <div class="badge">MARKET INTELLIGENCE</div>
+                    <h3 style="margin-bottom: 20px; font-size: 24px;">TAM / SAM / SOM</h3>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 30px;">
+                        <div><span class="stat-label">TAM</span><div class="stat-value" style="font-size: 20px;">{{ strategy.market_intelligence.tam }}</div></div>
+                        <div><span class="stat-label">SAM</span><div class="stat-value" style="font-size: 20px;">{{ strategy.market_intelligence.sam }}</div></div>
+                        <div><span class="stat-label">SOM</span><div class="stat-value" style="font-size: 20px;">{{ strategy.market_intelligence.som }}</div></div>
+                    </div>
+                    <div style="padding-top: 20px; border-top: 1px solid var(--glass-border);">
+                        <span class="stat-label">LAUNCH REGIONS</span>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            {% for state in strategy.market_intelligence.best_launch_states %}
+                            <span style="font-size: 11px; background: rgba(0, 242, 255, 0.1); padding: 4px 12px; border-radius: 4px; border: 1px solid var(--secondary-glow);">{{ state }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p style="margin-top: 20px; color: var(--muted); font-size: 14px;">{{ strategy.market_intelligence.emerging_market_opportunity }}</p>
+                </div>
+                <div class="glass-card reveal">
+                    <div class="badge">LIVE SIGNALS</div>
+                    <div style="margin-bottom: 20px;">
+                        <span class="stat-label">SEARCH TREND</span>
+                        <div style="color: var(--secondary); font-weight: 700;">{{ strategy.live_market_signals.search_trend }}</div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <span class="stat-label">COMPETITION HEAT</span>
+                        <div style="color: var(--accent); font-weight: 700;">{{ strategy.live_market_signals.competition_heat }}</div>
+                    </div>
+                    <p style="font-size: 13px; color: var(--muted);">{{ strategy.live_market_signals.consumer_interest }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: COMPETITIVE BATTLEFIELD -->
+    <section id="s5-battlefield">
+        <div class="content-wrapper">
+            <h2 class="glitch-header reveal" style="font-size: 40px; margin-bottom: 40px;">COMPETITIVE <span style="color: var(--accent);">BATTLEFIELD</span></h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                {% for comp in strategy.competitor_battlefield %}
+                <div class="glass-card reveal" style="padding: 30px;">
+                    <div class="badge">{{ comp.competitor }}</div>
+                    <p style="font-size: 14px; margin-bottom: 10px;"><span style="color: var(--success);">Strength:</span> {{ comp.strength }}</p>
+                    <p style="font-size: 14px; margin-bottom: 20px;"><span style="color: var(--error);">Weakness:</span> {{ comp.weakness }}</p>
+                    <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; border: 1px solid var(--glass-border);">
+                        <div class="stat-label" style="color: var(--secondary);">DISRUPTION VECTOR</div>
+                        <p style="font-size: 13px; margin-top: 5px;">{{ comp.disruption_vector }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: STARTUP TIMELINE -->
+    <section id="s6-timeline">
+        <div class="content-wrapper">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+                <div class="reveal">
+                    <div class="badge">EXECUTION PROTOCOL</div>
+                    <h2 class="glitch-header" style="font-size: 40px;">90-DAY <span style="color: var(--accent);">SPRINT</span></h2>
+                    <div class="timeline-container" style="margin-top: 40px;">
+                        <div class="timeline-item">
+                            <h4 style="color: var(--secondary);">DAYS 1-30</h4>
+                            <p style="font-size: 14px; color: var(--muted); margin-top: 5px;">{{ strategy.execution_protocol.days_1_30 }}</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 style="color: var(--accent);">DAYS 31-60</h4>
+                            <p style="font-size: 14px; color: var(--muted); margin-top: 5px;">{{ strategy.execution_protocol.days_31_60 }}</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 style="color: var(--success);">DAYS 61-90</h4>
+                            <p style="font-size: 14px; color: var(--muted); margin-top: 5px;">{{ strategy.execution_protocol.days_61_90 }}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card reveal">
+                    <div class="badge">PROJECTED MILESTONES</div>
+                    <div class="timeline-container" style="border-color: var(--accent-glow);">
+                        {% for event in strategy.startup_timeline %}
+                        <div class="timeline-item" style="margin-bottom: 20px;">
+                            <span style="font-family: var(--font-mono); color: var(--accent); font-size: 12px;">{{ event.month }}</span>
+                            <p style="font-size: 14px; margin-top: 2px;">{{ event.event }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: RISK & FAILURE -->
+    <section id="s7-risk">
+        <div class="content-wrapper">
+            <div style="display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px;">
+                <div class="glass-card reveal" style="border-color: var(--error);">
+                    <div class="badge" style="color: var(--error); border-color: var(--error);">CRITICAL FAILURE POINT</div>
+                    <h3 style="margin-bottom: 10px;">{{ strategy.failure_prediction.critical_failure_point }}</h3>
+                    <p style="color: var(--muted); font-size: 14px;">Most Likely Failure: <span style="color: white;">{% if 'Month' in strategy.failure_prediction.most_likely_failure_month|string %}{{ strategy.failure_prediction.most_likely_failure_month }}{% else %}Month {{ strategy.failure_prediction.most_likely_failure_month }}{% endif %}</span></p>
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(255, 77, 77, 0.05); border-radius: 12px; border: 1px solid var(--error);">
+                        <span class="stat-label" style="color: var(--error);">SURVIVAL STRATEGY</span>
+                        <p style="font-size: 14px; margin-top: 5px;">{{ strategy.failure_prediction.survival_strategy }}</p>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="badge">RISK HEATMAP</div>
+                    <div class="stat-grid" style="margin-top: 20px;">
+                        <div class="stat-item" style="border-color: var(--error);">
+                            <div class="stat-label">MARKET RISK</div>
+                            <p style="font-size: 13px; margin-top: 10px;">{{ strategy.risk_heatmap.market_risk }}</p>
+                        </div>
+                        <div class="stat-item" style="border-color: var(--warning);">
+                            <div class="stat-label">FINANCIAL RISK</div>
+                            <p style="font-size: 13px; margin-top: 10px;">{{ strategy.risk_heatmap.financial_risk }}</p>
+                        </div>
+                        <div class="stat-item" style="border-color: var(--accent);">
+                            <div class="stat-label">EXECUTION RISK</div>
+                            <p style="font-size: 13px; margin-top: 10px;">{{ strategy.risk_heatmap.execution_risk }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: AI CEO ADVICE -->
+    <section id="s8-advice">
+        <div class="content-wrapper">
+            <div class="glass-card reveal">
+                <div class="badge">AI CEO STRATEGIC SYNC</div>
+                <h2 class="glitch-header" style="font-size: 40px; margin-bottom: 40px;">COMMANDS <span style="color: var(--secondary);">FOR SCALE</span></h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+                    {% for advice in strategy.ai_ceo_advice %}
+                    <div style="padding: 20px; background: rgba(0, 242, 255, 0.03); border-radius: 16px; border: 1px solid var(--secondary-glow);">
+                        <div style="font-size: 40px; margin-bottom: 15px; opacity: 0.3;">✦</div>
+                        <p style="font-size: 16px; line-height: 1.6; font-weight: 300;">{{ advice }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: FINAL VERDICT -->
+    <section id="s9-verdict">
+        <div class="content-wrapper" style="text-align: center;">
+            <div class="badge">VENTURE CAPITAL VERDICT</div>
+            <h2 class="glitch-header" style="font-size: 80px;">THE <span style="color: var(--accent);">FINAL CALL</span></h2>
+            <div class="glass-card reveal" style="max-width: 900px; margin: 40px auto; border: 2px solid var(--accent);">
+                <p style="font-size: 24px; font-weight: 700; line-height: 1.4; color: white; margin-bottom: 20px;">"{{ strategy.investor_verdict.investor_summary }}"</p>
+                <div style="padding-top: 20px; border-top: 1px solid var(--glass-border); display: flex; justify-content: center; gap: 40px;">
+                    <div><span class="stat-label">VC READINESS</span><div class="stat-value">{{ strategy.investor_verdict.vc_readiness_score }}%</div></div>
+                    <div><span class="stat-label">FINAL VERDICT</span><div class="stat-value" style="color: var(--accent);">{{ strategy.investor_verdict.final_verdict }}</div></div>
+                </div>
+            </div>
+            <div class="reveal" style="margin-top: 50px; display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap;">
+                <div style="padding: 20px 40px; border-radius: 12px; background: var(--rec-color); color: #000; font-weight: 900; letter-spacing: 2px; text-transform: uppercase;">
+                    {{ strategy.investor_verdict.launch_recommendation }} RECOMMENDED
+                </div>
+                <a href="{{ url_for('home') }}" style="padding: 20px 40px; border-radius: 12px; border: 1px solid var(--glass-border); color: white; text-decoration: none; font-weight: 700; letter-spacing: 2px;">NEW SIMULATION</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script id="sim-results-data" type="application/json">{{ simulation_results | tojson | safe }}</script>
+<script id="strategy-data" type="application/json">{{ strategy | tojson | safe }}</script>
+
 <script>
-// Typewriter effect for AI summary
-const summaryText = {{ strategy.summary | tojson }};
-const el = document.getElementById('aiSummaryText');
-if(el && summaryText) {
-  let i = 0;
-  function type() {
-    if(i < summaryText.length) {
-      el.textContent += summaryText[i++];
-      setTimeout(type, 18);
+    const simResults = JSON.parse(document.getElementById('sim-results-data').textContent);
+    const strategy = JSON.parse(document.getElementById('strategy-data').textContent);
+
+    window.addEventListener('load', () => {
+        const bar = document.getElementById('loader-bar');
+        const overlay = document.getElementById('loading-overlay');
+        const msg = document.getElementById('loader-msg');
+        
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress >= 100) {
+                progress = 100;
+                clearInterval(interval);
+                gsap.to(overlay, { opacity: 0, duration: 1, onComplete: () => overlay.style.display = 'none' });
+            }
+            bar.style.width = progress + '%';
+            if(progress > 30) msg.innerText = "CALCULATING PROFITABILITY...";
+            if(progress > 60) msg.innerText = "SYNCHRONIZING MARKET DATA...";
+            if(progress > 90) msg.innerText = "GENERATING INVESTOR VERDICT...";
+        }, 150);
+    });
+
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.defaults({ scroller: ".snap-container" });
+
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach((el) => {
+        gsap.to(el, {
+            scrollTrigger: { trigger: el, start: "top 90%", toggleActions: "play none none none" },
+            opacity: 1, y: 0, duration: 1, ease: "expo.out"
+        });
+    });
+
+    // --- RADAR CHART ---
+    const radarCtx = document.getElementById('investorRadar').getContext('2d');
+    new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+            labels: ['Innovation', 'Scalability', 'Virality', 'Market Fit', 'VC Heat'],
+            datasets: [{
+                label: 'Startup DNA',
+                data: [
+                    strategy.startup_dna.innovation_score,
+                    strategy.startup_dna.scalability_score,
+                    strategy.startup_dna.virality_score,
+                    strategy.strategic_moat.moat_score,
+                    strategy.startup_dna.investor_attractiveness
+                ],
+                backgroundColor: 'rgba(255, 0, 127, 0.2)',
+                borderColor: '#ff007f',
+                borderWidth: 2,
+                pointBackgroundColor: '#ff007f'
+            }]
+        },
+        options: {
+            scales: { r: { grid: { color: 'rgba(255,255,255,0.1)' }, angleLines: { color: 'rgba(255,255,255,0.1)' }, ticks: { display: false, beginAtZero: true, max: 100 }, pointLabels: { color: '#8a8a9a', font: { size: 10 } } } },
+            plugins: { legend: { display: false } }
+        }
+    });
+
+    // --- SCENARIO CHART ---
+    const scenarioCtx = document.getElementById('scenarioChart').getContext('2d');
+    let currentScenario = 'balanced';
+    
+    function getChartData(sc) {
+        let cumulative = 0;
+        return simResults[sc].map(d => {
+            cumulative += d.profit;
+            return Math.round(cumulative);
+        });
     }
-  }
-  setTimeout(type, 800);
-}
+
+    const scenarioChart = new Chart(scenarioCtx, {
+        type: 'line',
+        data: {
+            labels: simResults.balanced.map(d => 'Month ' + d.month),
+            datasets: [{
+                label: 'Cumulative Cashflow',
+                data: getChartData('balanced'),
+                borderColor: '#00f2ff',
+                backgroundColor: 'rgba(0, 242, 255, 0.1)',
+                borderWidth: 4,
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                x: { grid: { display: false }, ticks: { color: '#8a8a9a' } },
+                y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#8a8a9a' } }
+            }
+        }
+    });
+
+    // SCENARIO SWITCHING
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+        btn.onclick = () => {
+            document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const sc = btn.dataset.scenario;
+            const newData = getChartData(sc);
+            scenarioChart.data.datasets[0].data = newData;
+            scenarioChart.data.datasets[0].borderColor = sc === 'viral' ? '#00ffaa' : (sc === 'crash' ? '#ff4d4d' : (sc === 'conservative' ? '#ffcc00' : '#00f2ff'));
+            scenarioChart.update();
+
+            // Update summary text
+            document.getElementById('scenario-summary').innerText = strategy.future_projection_modes[sc];
+        };
+    });
+
 </script>
 </body>
 </html>

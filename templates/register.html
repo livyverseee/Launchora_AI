@@ -3,176 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ProductTwin — Create Account</title>
-<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Launchora — Initialize</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:#0a0f1e;--surface:#111827;--surface2:#1a2235;--border:#1f2937;
-  --accent:#6366f1;--accent2:#06b6d4;--text:#f1f5f9;--muted:#6b7280;
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --accent: #ff007f;
+  --text: #ffffff;
+  --muted: #888888;
+  --border: rgba(255, 255, 255, 0.08);
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  background:var(--bg); font-family:'Cabinet Grotesk',sans-serif;
-  min-height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden;
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+body { 
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: 'Outfit', sans-serif; 
+  min-height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
 }
-.bg-animation {
-  position:fixed; inset:0; z-index:0;
-  background: radial-gradient(ellipse at 80% 50%, rgba(99,102,241,0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 20% 20%, rgba(6,182,212,0.06) 0%, transparent 50%);
+
+.auth-card {
+  width: 480px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 60px 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 }
-.grid-bg {
-  position:fixed; inset:0; z-index:0;
-  background-image:linear-gradient(rgba(99,102,241,0.04) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(99,102,241,0.04) 1px,transparent 1px);
-  background-size:50px 50px;
+
+.auth-title { 
+  font-size: 32px; 
+  font-weight: 800; 
+  margin-bottom: 40px; 
+  text-align: center;
+  letter-spacing: -1px;
 }
-.particle{position:fixed;width:3px;height:3px;border-radius:50%;animation:float linear infinite;opacity:0;}
-@keyframes float{0%{transform:translateY(100vh);opacity:0;}10%{opacity:0.6;}90%{opacity:0.6;}100%{transform:translateY(-100px);opacity:0;}}
-.wrapper {
-  position:relative; z-index:1;
-  display:grid; grid-template-columns:1fr 1fr;
-  width:920px; min-height:600px;
-  border-radius:24px; overflow:hidden;
-  box-shadow:0 0 0 1px rgba(99,102,241,0.2),0 40px 80px rgba(0,0,0,0.5);
-  animation:slideUp 0.6s cubic-bezier(0.4,0,0.2,1);
+.auth-title span { color: var(--accent); }
+
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 8px; }
+.input-field {
+  width: 100%; 
+  background: rgba(255, 255, 255, 0.03); 
+  border: 1px solid var(--border);
+  padding: 15px 20px; 
+  color: var(--text); 
+  font-family: inherit; 
+  font-size: 15px;
+  border-radius: 12px;
+  transition: 0.3s;
 }
-@keyframes slideUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
-.left-panel {
-  background:linear-gradient(145deg,#0f172a,#1a1040);
-  padding:60px 48px; display:flex; flex-direction:column;
-  justify-content:center; position:relative; overflow:hidden;
-}
-.left-panel::before {
-  content:''; position:absolute;
-  width:350px; height:350px;
-  background:radial-gradient(circle,rgba(99,102,241,0.18),transparent 70%);
-  top:-120px; right:-120px; border-radius:50%;
-}
-.brand-icon {
-  width:52px; height:52px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-  border-radius:14px; display:flex; align-items:center; justify-content:center;
-  font-size:24px; margin-bottom:24px;
-  box-shadow:0 8px 24px rgba(99,102,241,0.4);
-}
-.left-panel h2 {
-  font-family:'Clash Display',sans-serif; font-size:2rem;
-  font-weight:700; color:var(--text); letter-spacing:-1px; margin-bottom:12px;
-}
-.left-panel p { font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:32px; }
-.steps { display:flex; flex-direction:column; gap:16px; }
-.step {
-  display:flex; align-items:center; gap:14px;
-  font-size:13px; color:#94a3b8;
-}
-.step-num {
-  width:28px; height:28px; border-radius:50%;
-  background:linear-gradient(135deg,var(--accent),#8b5cf6);
-  display:flex; align-items:center; justify-content:center;
-  font-size:12px; font-weight:700; color:white; flex-shrink:0;
-}
-.right-panel {
-  background:var(--surface); padding:52px 48px;
-  display:flex; flex-direction:column; justify-content:center;
-}
-.right-panel h3 {
-  font-family:'Clash Display',sans-serif; font-size:1.7rem;
-  font-weight:600; color:var(--text); letter-spacing:-0.5px; margin-bottom:6px;
-}
-.right-panel .sub { font-size:14px; color:var(--muted); margin-bottom:28px; }
-.flash-msg {
-  background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3);
-  border-radius:10px; padding:12px 16px; font-size:13px; color:#fca5a5; margin-bottom:16px;
-}
-.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.form-group { display:flex; flex-direction:column; gap:6px; margin-bottom:14px; }
-.form-group label { font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0.5px; text-transform:uppercase; }
-.form-group input {
-  background:var(--surface2); border:1px solid var(--border);
-  border-radius:10px; padding:13px 16px; color:var(--text);
-  font-family:'Cabinet Grotesk',sans-serif; font-size:15px; outline:none;
-  transition:border-color 0.2s,box-shadow 0.2s;
-}
-.form-group input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(99,102,241,0.12); }
-.form-group input::placeholder { color:#374151; }
+.input-field:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
+
 .submit-btn {
-  width:100%; margin-top:6px; padding:14px;
-  background:linear-gradient(135deg,var(--accent),#8b5cf6);
-  border:none; border-radius:10px; color:white;
-  font-family:'Clash Display',sans-serif; font-size:15px; font-weight:600;
-  cursor:pointer; position:relative; overflow:hidden;
-  transition:transform 0.15s,box-shadow 0.15s;
+  width: 100%; 
+  padding: 18px;
+  background: var(--accent); 
+  color: white; 
+  font-weight: 600;
+  border: none;
+  border-radius: 100px;
+  font-size: 16px;
+  cursor: pointer; 
+  transition: 0.3s; 
+  margin-top: 20px;
+  box-shadow: 0 10px 20px rgba(255, 0, 127, 0.2);
 }
-.submit-btn:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(99,102,241,0.4); }
-.shimmer {
-  position:absolute; inset:0;
-  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.15) 50%,transparent 60%);
-  transform:translateX(-100%); transition:transform 0.5s;
-}
-.submit-btn:hover .shimmer { transform:translateX(100%); }
-.switch-link { text-align:center; font-size:13px; color:var(--muted); margin-top:20px; }
-.switch-link a { color:var(--accent); text-decoration:none; font-weight:600; }
-.switch-link a:hover { text-decoration:underline; }
-@media(max-width:700px){.wrapper{grid-template-columns:1fr;width:95%;}.left-panel{display:none;}}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 0, 127, 0.3); }
+
+.alt-link { text-align: center; margin-top: 30px; font-size: 13px; color: var(--muted); }
+.alt-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
 </style>
 </head>
 <body>
-<div class="bg-animation"></div>
-<div class="grid-bg"></div>
-<script>for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';p.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*8}s;background:${Math.random()>0.5?'#6366f1':'#06b6d4'};`;document.body.appendChild(p);}</script>
 
-<div class="wrapper">
-  <div class="left-panel">
-    <div style="position:relative;z-index:1;">
-      <div class="brand-icon">🚀</div>
-      <h2>Start your journey</h2>
-      <p>Join ProductTwin and validate your product idea with AI-powered simulations before investing a single rupee.</p>
-      <div class="steps">
-        <div class="step"><div class="step-num">1</div>Create your free account</div>
-        <div class="step"><div class="step-num">2</div>Enter your product details</div>
-        <div class="step"><div class="step-num">3</div>Get Digital Twin simulation</div>
-        <div class="step"><div class="step-num">4</div>Receive AI launch strategy</div>
-      </div>
+<div class="auth-card">
+  <div class="auth-title">Initialize<span>.</span></div>
+  
+  <form method="POST">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" class="input-field" placeholder="John Doe" required>
     </div>
-  </div>
-
-  <div class="right-panel">
-    <h3>Create account</h3>
-    <p class="sub">Free forever · No credit card needed</p>
-
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}<div class="flash-msg">{{ messages[0] }}</div>{% endif %}
-    {% endwith %}
-
-    <form method="POST">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" name="email" class="input-field" placeholder="name@domain.com" required>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
       <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" name="name" placeholder="Your name" required>
+        <label>Security Key</label>
+        <input type="password" name="password" class="input-field" placeholder="••••••••" required>
       </div>
       <div class="form-group">
-        <label>Email</label>
-        <input type="email" name="email" placeholder="you@example.com" required>
+        <label>Verification</label>
+        <input type="password" name="confirm" class="input-field" placeholder="••••••••" required>
       </div>
-      <div class="grid-2">
-        <div class="form-group">
-          <label>Password</label>
-          <input type="password" name="password" placeholder="••••••••" required>
-        </div>
-        <div class="form-group">
-          <label>Confirm</label>
-          <input type="password" name="confirm" placeholder="••••••••" required>
-        </div>
-      </div>
-      <button type="submit" class="submit-btn">
-        <div class="shimmer"></div>
-        Create Account →
-      </button>
-    </form>
-
-    <div class="switch-link">
-      Already have an account? <a href="{{ url_for('login') }}">Sign in</a>
     </div>
+    <button type="submit" class="submit-btn">Create Identity</button>
+  </form>
+
+  <div class="alt-link">
+    Already have an identity? <a href="{{ url_for('login') }}">Sign In</a>
   </div>
 </div>
+
 </body>
 </html>
