@@ -3,557 +3,368 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ProductTwin — AI Launch Intelligence</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>Launchora — Venture Architect Engine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;600;800&family=Space+Grotesk:wght@300;400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root {
-            --bg: #050810;
-            --surface: #0d1117;
-            --surface2: #161b22;
-            --border: #21262d;
-            --accent: #00d4ff;
-            --accent2: #7c3aed;
-            --green: #3fb950;
-            --red: #f85149;
-            --yellow: #d29922;
-            --text: #e6edf3;
-            --muted: #8b949e;
+            --bg: #030305;
+            --accent: #ff007f;
+            --accent-glow: rgba(255, 0, 127, 0.4);
+            --secondary: #00f2ff;
+            --text: #ffffff;
+            --muted: #8a8a9a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-main: 'Outfit', sans-serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: none;
+        }
 
         body {
-            background: var(--bg);
+            background-color: var(--bg);
             color: var(--text);
-            font-family: 'Outfit', sans-serif;
-            min-height: 100vh;
+            font-family: var(--font-main);
             overflow-x: hidden;
+            overflow-y: auto;
+            min-height: 100vh;
         }
 
-        /* Animated background grid */
-        body::before {
-            content: '';
+        /* --- BACKGROUND --- */
+        .bg-layer {
             position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            z-index: 0;
-            animation: gridMove 20s linear infinite;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
         }
 
-        @keyframes gridMove {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(60px); }
+        .mesh-gradient {
+            position: absolute;
+            width: 150vw; height: 150vh;
+            background: radial-gradient(circle at 20% 30%, #1a0033 0%, transparent 40%),
+                        radial-gradient(circle at 80% 70%, #001a33 0%, transparent 40%),
+                        radial-gradient(circle at 50% 50%, #0d001a 0%, transparent 70%);
+            filter: blur(100px);
+            animation: meshMove 20s infinite alternate;
         }
 
-        .glow-orb {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.12;
-            z-index: 0;
+        @keyframes meshMove {
+            0% { transform: translate(-10%, -10%) rotate(0deg); }
+            100% { transform: translate(10%, 10%) rotate(10deg); }
+        }
+
+        .noise {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.15;
+            mix-blend-mode: overlay;
+        }
+
+        .scan-lines {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.02) 50%);
+            background-size: 100% 4px;
             pointer-events: none;
         }
-        .orb1 { width: 600px; height: 600px; background: var(--accent); top: -200px; left: -200px; }
-        .orb2 { width: 500px; height: 500px; background: var(--accent2); bottom: -150px; right: -150px; }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 24px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .badge {
-            display: inline-block;
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: var(--accent);
-            border: 1px solid rgba(0,212,255,0.3);
-            padding: 6px 16px;
-            border-radius: 100px;
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.05;
-            letter-spacing: -2px;
-            margin-bottom: 16px;
-        }
-
-        h1 span {
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .subtitle {
-            color: var(--muted);
-            font-size: 1.1rem;
-            font-weight: 400;
-            max-width: 500px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        .form-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 48px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .form-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-        }
-
-        .form-section-label {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 3px;
-            color: var(--accent);
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            margin-top: 32px;
-        }
-
-        .form-section-label:first-child { margin-top: 0; }
-
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--muted);
-            letter-spacing: 0.5px;
-        }
-
-        input, select {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px 16px;
-            color: var(--text);
-            font-family: 'Outfit', sans-serif;
-            font-size: 15px;
-            width: 100%;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            outline: none;
-        }
-
-        input:focus, select:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
-        }
-
-        input::placeholder { color: #484f58; }
-
-        select option { background: var(--surface2); }
-
-        .scenario-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-top: 4px;
-        }
-
-        .scenario-option {
-            position: relative;
-        }
-
-        .scenario-option input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-            width: 0;
-        }
-
-        .scenario-label {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-            padding: 20px 12px;
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.2s;
-            text-align: center;
-        }
-
-        .scenario-option input:checked + .scenario-label {
-            border-color: var(--accent);
-            background: rgba(0,212,255,0.06);
-            box-shadow: 0 0 0 1px var(--accent);
-        }
-
-        .scenario-label:hover {
-            border-color: rgba(0,212,255,0.4);
-        }
-
-        .scenario-icon { font-size: 24px; }
-        .scenario-name { font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
-        .scenario-desc { font-size: 10px; color: var(--muted); }
-
-        .submit-btn {
-            width: 100%;
-            margin-top: 36px;
-            padding: 18px;
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-family: 'Outfit', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 40px rgba(0,212,255,0.25);
-        }
-
-        .submit-btn:active { transform: translateY(0); }
-
-        .submit-btn .btn-shimmer {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.15) 50%, transparent 60%);
-            transform: translateX(-100%);
-            transition: transform 0.5s;
-        }
-
-        .submit-btn:hover .btn-shimmer { transform: translateX(100%); }
-
-        /* Loading state */
-        .loading-overlay {
-            display: none;
+        .glow-cursor {
             position: fixed;
-            inset: 0;
-            background: rgba(5,8,16,0.9);
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            transition: opacity 0.5s;
+        }
+
+        /* --- UI --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 80px;
+            position: absolute;
+            top: 0; width: 100%;
             z-index: 100;
+        }
+
+        .logo { font-weight: 800; font-size: 24px; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.6;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { opacity: 1; color: var(--accent); }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
             align-items: center;
             justify-content: center;
-            flex-direction: column;
-            gap: 24px;
-            backdrop-filter: blur(8px);
+            gap: 80px;
+            padding: 100px 80px;
+            position: relative;
         }
 
-        .loading-overlay.active { display: flex; }
+        .hero-left { flex: 1; max-width: 600px; z-index: 10; }
+        .hero-left h4 { color: var(--accent); letter-spacing: 5px; margin-bottom: 20px; text-transform: uppercase; font-size: 14px; }
+        .hero-left h1 { font-size: 68px; font-weight: 800; line-height: 1.0; letter-spacing: -3px; margin-bottom: 30px; }
+        .hero-left p { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 40px; }
 
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 2px solid var(--border);
+        .glass-form {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .input-group { margin-bottom: 20px; position: relative; }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--glass-border);
+            padding: 18px 25px;
+            border-radius: 15px;
+            color: white;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus, .input-group textarea:focus { border-color: var(--accent); background: rgba(255,255,255,0.05); }
+
+        .mic-btn {
+            position: absolute;
+            right: 15px; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none; color: var(--muted);
+            cursor: pointer; transition: 0.3s;
+        }
+        .mic-btn:hover, .mic-btn.active { color: var(--accent); }
+
+        .cta-btn {
+            width: 100%;
+            padding: 20px;
+            border-radius: 100px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            transition: 0.3s;
+        }
+        .cta-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 40px var(--accent-glow); }
+
+        .hero-right {
+            position: relative;
+            z-index: 1;
+        }
+
+        .avatar-wrap {
+            width: 480px; height: 480px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            position: relative;
+            background: radial-gradient(circle, rgba(255, 0, 127, 0.15) 0%, transparent 70%);
+            border: 4px solid var(--accent);
+            box-shadow: 
+                0 0 30px var(--accent-glow),
+                0 0 60px var(--accent-glow),
+                inset 0 0 40px var(--accent-glow);
+            animation: orbeezGlow 4s ease-in-out infinite alternate;
+        }
+
+        .avatar-wrap::before, .avatar-wrap::after {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            border-radius: 50%;
+            border: 3px solid var(--secondary);
+            opacity: 0.6;
+            filter: blur(12px);
+            mix-blend-mode: color-dodge;
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        .avatar-wrap::after {
+            inset: -30px;
+            border-color: var(--accent);
+            opacity: 0.4;
+            filter: blur(20px);
+            mix-blend-mode: screen;
+            animation: rotateGlow 12s linear reverse infinite;
+        }
+
+        @keyframes orbeezGlow {
+            0% { transform: scale(1); box-shadow: 0 0 30px var(--accent-glow), 0 0 60px var(--accent-glow), inset 0 0 40px var(--accent-glow); }
+            100% { transform: scale(1.05); box-shadow: 0 0 50px var(--accent-glow), 0 0 100px rgba(255, 0, 127, 0.6), inset 0 0 60px var(--accent-glow); }
+        }
+
+        @keyframes rotateGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .avatar-wrap img {
+            width: 85%; height: 85%;
+            object-fit: contain;
+            border-radius: 50%;
+            mix-blend-mode: lighten;
+            filter: brightness(1.2) drop-shadow(0 0 20px var(--accent-glow));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+
+        /* --- LOADING --- */
+        .loading-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #030305;
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+
+        .loader {
+            width: 100px; height: 100px;
+            border: 2px solid var(--glass-border);
             border-top-color: var(--accent);
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            animation: spin 1s linear infinite;
         }
-
         @keyframes spin { to { transform: rotate(360deg); } }
 
-        .loading-text {
-            font-family: 'IBM Plex Mono', monospace;
-            font-size: 13px;
-            color: var(--accent);
-            letter-spacing: 2px;
-            animation: pulse 1.5s ease-in-out infinite;
-        }
+        .reveal { opacity: 0; transform: translateY(30px); }
 
-        @keyframes pulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-
-        .loading-steps {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 8px;
-        }
-
-        .step {
-            font-size: 12px;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: color 0.3s;
-        }
-
-        .step.done { color: var(--green); }
-
-
-        /* Star Rating */
-        .star-widget {
-            background: var(--surface2);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 14px 16px;
-            transition: border-color 0.2s;
-            cursor: pointer;
-        }
-
-        .star-widget.selected {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
-        }
-
-        .star-row {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-
-        .star {
-            font-size: 28px;
-            color: #30363d;
-            cursor: pointer;
-            transition: color 0.15s, transform 0.15s;
-            line-height: 1;
-            user-select: none;
-        }
-
-        .star:hover, .star.active {
-            color: #f0c040;
-            transform: scale(1.15);
-        }
-
-        .star.active { filter: drop-shadow(0 0 6px rgba(240,192,64,0.5)); }
-
-        .star-hint {
-            font-size: 11px;
-            color: var(--muted);
-            font-family: "DM Mono", monospace;
-            letter-spacing: 0.5px;
-            min-height: 16px;
-        }
-
-        .star-hint.rated { color: var(--accent); }
-
-        @media (max-width: 600px) {
-            .grid-2 { grid-template-columns: 1fr; }
-            .scenario-grid { grid-template-columns: 1fr; }
-            .form-card { padding: 28px 20px; }
+        @media (max-width: 1100px) {
+            .hero { flex-direction: column; padding: 120px 20px; text-align: center; height: auto; gap: 40px; }
+            .hero-left { margin-bottom: 40px; width: 100%; }
+            .hero-left h1 { font-size: 48px; }
+            .avatar-wrap { width: 320px; height: 320px; }
         }
     </style>
 </head>
 <body>
-    <div class="glow-orb orb1"></div>
-    <div class="glow-orb orb2"></div>
 
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="spinner"></div>
-        <div class="loading-text">RUNNING ANALYSIS</div>
-        <div class="loading-steps">
-            <div class="step" id="step1">⚡ Building Digital Twin model...</div>
-            <div class="step" id="step2">📊 Simulating 12-month trajectory...</div>
-            <div class="step" id="step3">🤖 Groq Llama 3.3 generating strategy...</div>
-            <div class="step" id="step4">📈 Rendering profit charts...</div>
-        </div>
+<div class="bg-layer">
+    <div class="mesh-gradient"></div>
+    <div class="noise"></div>
+    <div class="scan-lines"></div>
+</div>
+
+<div class="glow-cursor" id="cursor"></div>
+
+<nav>
+    <div class="logo">Launchora<span>AI</span></div>
+    <div class="nav-links">
+        <a href="#">Engine</a>
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Exit</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Access</a>
+        {% endif %}
     </div>
+</nav>
 
-    <div class="container">
-        <header>
-            <div class="badge">Digital Twin × LLM Intelligence</div>
-            <h1>Launch with<br><span>Certainty</span></h1>
-            <p class="subtitle">Feed your product data. Get AI-powered simulation, risk analysis, and a 90-day action plan.</p>
-        </header>
-
-        <div class="form-card">
-            <form action="/analyze" method="POST" id="analyzeForm">
-
-                <div class="form-section-label">// Product Info</div>
-                <div class="input-group" style="margin-bottom: 16px;">
-                    <label>Product Name</label>
-                    <input type="text" name="product" placeholder="e.g. AI Scheduling Assistant" required>
-                </div>
-
-                <div class="form-section-label">// Market Metrics</div>
-                <div class="grid-2">
-                    <div class="input-group">
-                        <label>Market Demand</label>
-                        <div class="star-widget">
-                            <div class="star-row" id="demandStars">
-                                <span class="star" data-val="1">★</span>
-                                <span class="star" data-val="2">★</span>
-                                <span class="star" data-val="3">★</span>
-                                <span class="star" data-val="4">★</span>
-                                <span class="star" data-val="5">★</span>
-                            </div>
-                            <div class="star-hint" id="demandHint">Click to rate demand</div>
-                            <input type="hidden" name="demand" id="demandVal">
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label>Competition Intensity</label>
-                        <div class="star-widget">
-                            <div class="star-row" id="competitionStars">
-                                <span class="star" data-val="1">★</span>
-                                <span class="star" data-val="2">★</span>
-                                <span class="star" data-val="3">★</span>
-                                <span class="star" data-val="4">★</span>
-                                <span class="star" data-val="5">★</span>
-                            </div>
-                            <div class="star-hint" id="competitionHint">Click to rate competition</div>
-                            <input type="hidden" name="competition" id="competitionVal">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-section-label">// Financials</div>
-                <div class="grid-2">
-                    <div class="input-group">
-                        <label>Price per Unit ($)</label>
-                        <input type="number" name="price" placeholder="e.g. 4999" step="0.01" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Monthly Marketing Budget ($)</label>
-                        <input type="number" name="budget" placeholder="e.g. 50000" required>
-                    </div>
-                </div>
-
-                <div class="form-section-label">// Launch Scenario</div>
-                <div class="scenario-grid">
-                    <div class="scenario-option">
-                        <input type="radio" name="scenario" id="s1" value="normal" checked>
-                        <label class="scenario-label" for="s1">
-                            <span class="scenario-icon">⚖️</span>
-                            <span class="scenario-name">Normal</span>
-                            <span class="scenario-desc">Baseline launch strategy</span>
-                        </label>
-                    </div>
-                    <div class="scenario-option">
-                        <input type="radio" name="scenario" id="s2" value="aggressive_marketing">
-                        <label class="scenario-label" for="s2">
-                            <span class="scenario-icon">🚀</span>
-                            <span class="scenario-name">Aggressive</span>
-                            <span class="scenario-desc">+50% marketing spend</span>
-                        </label>
-                    </div>
-                    <div class="scenario-option">
-                        <input type="radio" name="scenario" id="s3" value="price_drop">
-                        <label class="scenario-label" for="s3">
-                            <span class="scenario-icon">💸</span>
-                            <span class="scenario-name">Price Drop</span>
-                            <span class="scenario-desc">-15% price, +20% demand</span>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="submit" class="submit-btn">
-                    <div class="btn-shimmer"></div>
-                    Run Digital Twin Analysis →
+<section class="hero">
+    <div class="hero-left">
+        <h4 class="reveal">Venture Architect</h4>
+        <h1 class="reveal">Create Your <span>Digital Twin</span>.</h1>
+        <p class="reveal">Simulate your product launch in a high-fidelity market duplicate. Predict profit vectors, analyze competitors, and architect your roadmap.</p>
+        
+        <form action="{{ url_for('analyze') }}" method="POST" class="glass-form reveal">
+            <div class="input-group">
+                <input type="text" name="startup_name" id="startup_name" placeholder="Entity Name" required>
+                <button type="button" class="mic-btn" onclick="startVoice('startup_name')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
                 </button>
-
-            </form>
-        </div>
+            </div>
+            <div class="input-group">
+                <textarea name="description" id="description" placeholder="Strategic Vision..." required style="height: 120px;"></textarea>
+                <button type="button" class="mic-btn" style="top: 25px;" onclick="startVoice('description')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                </button>
+            </div>
+            <button type="submit" class="cta-btn">Initialize Simulation</button>
+        </form>
     </div>
 
-    <script>
-        // Star Rating Logic
-        const starConfigs = [
-            {
-                starsId: 'demandStars',
-                hintId: 'demandHint',
-                valId: 'demandVal',
-                labels: ['Very Low', 'Low', 'Moderate', 'High', 'Very High'],
-                values: [20, 40, 60, 80, 100]
-            },
-            {
-                starsId: 'competitionStars',
-                hintId: 'competitionHint',
-                valId: 'competitionVal',
-                labels: ['Minimal', 'Low', 'Moderate', 'High', 'Intense'],
-                values: [20, 40, 60, 80, 100]
-            }
-        ];
+    <div class="hero-right reveal">
+        <div class="avatar-wrap">
+            <img src="{{ url_for('static', filename='cute_robot_motion_avatar_1778302113304.png') }}" alt="AI">
+        </div>
+    </div>
+</section>
 
-        starConfigs.forEach(cfg => {
-            const starsEl = document.getElementById(cfg.starsId);
-            const hintEl = document.getElementById(cfg.hintId);
-            const valEl = document.getElementById(cfg.valId);
-            const stars = starsEl.querySelectorAll('.star');
-            let selected = 0;
+<div class="loading-overlay" id="loading">
+    <div class="loader"></div>
+    <h2 style="margin-top: 30px; letter-spacing: 5px; color: var(--accent);">ARCHITECTING TWIN...</h2>
+    <p style="color: var(--muted); margin-top: 10px;" id="load-text">Calibrating Market Load...</p>
+</div>
 
-            stars.forEach((star, i) => {
-                star.addEventListener('mouseenter', () => {
-                    stars.forEach((s, j) => s.classList.toggle('active', j <= i));
-                    hintEl.textContent = cfg.labels[i];
-                    hintEl.classList.add('rated');
-                });
+<script>
+    // --- CURSOR ---
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => {
+        gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.6, ease: "power2.out" });
+    });
 
-                star.addEventListener('mouseleave', () => {
-                    stars.forEach((s, j) => s.classList.toggle('active', j < selected));
-                    if (selected === 0) {
-                        hintEl.textContent = cfg.starsId === 'demandStars' ? 'Click to rate demand' : 'Click to rate competition';
-                        hintEl.classList.remove('rated');
-                    } else {
-                        hintEl.textContent = cfg.labels[selected - 1];
-                    }
-                });
+    // --- REVEALS ---
+    gsap.to('.reveal', { opacity: 1, y: 0, duration: 1.2, stagger: 0.2, ease: "expo.out" });
 
-                star.addEventListener('click', () => {
-                    selected = i + 1;
-                    valEl.value = cfg.values[i];
-                    stars.forEach((s, j) => s.classList.toggle('active', j <= i));
-                    hintEl.textContent = '★ ' + cfg.labels[i];
-                    starsEl.closest('.star-widget').classList.add('selected');
-                });
-            });
-        });
+    // --- LOADING ---
+    document.querySelector('.glass-form').onsubmit = () => {
+        document.getElementById('loading').style.display = 'flex';
+        const texts = ["Scanning Competitors...", "Simulating Growth...", "Analyzing Risk...", "Finalizing Roadmap..."];
+        let i = 0;
+        setInterval(() => {
+            document.getElementById('load-text').innerText = texts[i++ % texts.length];
+        }, 2500);
+    };
 
-        document.getElementById('analyzeForm').addEventListener('submit', function(e) {
-            const demand = document.getElementById('demandVal').value;
-            const competition = document.getElementById('competitionVal').value;
-            if (!demand || !competition) {
-                e.preventDefault();
-                alert('Please rate both Market Demand and Competition Intensity using the stars.');
-                return;
-            }
-            const overlay = document.getElementById('loadingOverlay');
-            overlay.classList.add('active');
-            const steps = ['step1', 'step2', 'step3', 'step4'];
-            steps.forEach((id, i) => {
-                setTimeout(() => {
-                    document.getElementById(id).classList.add('done');
-                }, (i + 1) * 1200);
-            });
-        });
-    </script>
+    // --- VOICE ---
+    async function startVoice(id) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mediaRecorder = new MediaRecorder(stream);
+        let chunks = [];
+        mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
+        mediaRecorder.onstop = async () => {
+            const blob = new Blob(chunks, { type: 'audio/webm' });
+            const formData = new FormData();
+            formData.append('audio', blob, 'rec.webm');
+            const res = await fetch('/speech-to-text', { method: 'POST', body: formData });
+            const data = await res.json();
+            if(data.text) document.getElementById(id).value = data.text;
+            stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        setTimeout(() => mediaRecorder.stop(), 5000);
+    }
+</script>
+
 </body>
 </html>
